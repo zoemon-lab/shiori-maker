@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+<title>シオリメーカー｜修学旅行・宿泊学習・遠足のしおりを冊子で印刷</title>
+<meta name="description" content="表紙・日程・持ち物・班・部屋割り・きまり・連絡先・ふりかえりのページを入れるだけで、A5のしおりができる先生のアプリ。A4に2ページずつ、中とじ冊子の順番で印刷できます。データは端末の中だけ。">
+<meta name="theme-color" content="#e07a2f">
+<meta property="og:title" content="シオリメーカー｜修学旅行・宿泊学習・遠足のしおりを冊子で印刷">
+<meta property="og:type" content="website">
+<meta property="og:description" content="表紙・日程・持ち物・班・部屋割り・きまり・連絡先・ふりかえりのページを入れるだけで、A5のしおりができる先生のアプリ。A4に2ページずつ、中とじ冊子の順番で印刷できます。データは端末の中だけ。">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="シオリメーカー">
+<style id="pagecss">@page{size:A4 portrait;margin:10mm}</style>
+<style>
+:root{--a:#e07a2f}
+:root{
+  --bg:#f4f6f8; --card:#fff; --text:#1f2a30; --muted:#67757d; --line:#e0e6ea; --line2:#bccad2;
+  --a3:color-mix(in srgb,var(--a) 13%,#fff); --a2:color-mix(in srgb,var(--a) 78%,#000);
+  --r:#e0453a; --b:#2f6fd6; --o:#f08a24; --g:#22a06b;
+  --shadow:0 6px 24px rgba(20,40,60,.08); --rad:18px;
+  --font:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans","Zen Maru Gothic","Yu Gothic UI","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1417;--card:#181f23;--text:#e5ecef;--muted:#98a6ad;--line:#2a3439;--line2:#45535a;
+    --a3:color-mix(in srgb,var(--a) 22%,#181f23);--a2:color-mix(in srgb,var(--a) 60%,#fff);--shadow:0 6px 24px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hide{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:10px 14px calc(60px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;cursor:pointer}
+.logo .ic{width:40px;height:40px;border-radius:12px;background:var(--a);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;flex:none;font-family:"Hiragino Sans",sans-serif}
+.logo small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;padding-bottom:2px}
+nav.tabs button{flex:none;padding:9px 15px;border-radius:999px;font-weight:800;background:var(--card);border:2px solid var(--line);color:var(--muted)}
+nav.tabs button.on{background:var(--a);border-color:var(--a);color:#fff}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 14px;border:1px solid var(--line)}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.card h2 .sub{font-size:12.5px;color:var(--muted);font-weight:700}
+.card h2 .r{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:14px 0 6px}
+.muted{color:var(--muted)}.small{font-size:13px}.b{font-weight:800}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lbl{font-weight:800;font-size:13.5px;margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:800;background:var(--a3);color:var(--a2);white-space:nowrap;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.main{background:var(--a);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 30%,transparent)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
+.btn.sm{padding:6px 12px;font-size:13.5px}
+.btn.warn{background:var(--r);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:800;border:2px solid var(--line);white-space:nowrap}
+.chip.on{background:var(--a);border-color:var(--a);color:#fff}
+.chip.sm{padding:3px 9px;font-size:12.5px}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap;border:1px solid var(--line)}
+.seg button{padding:6px 11px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--a2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.inp{border:2px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);min-width:0}
+.inp:focus{outline:none;border-color:var(--a)}
+.w100{width:100%}.w4{width:4.5em}.w6{width:6.5em}.w9{width:9.5em}.w12{width:13em}.w16{width:17em}
+input[type=date].inp{width:10.2em;padding:6px 6px}
+input[type=time].inp{width:7em;padding:6px 6px}
+textarea.inp{width:100%;min-height:110px;resize:vertical;line-height:1.6}
+.fld{display:block;margin:0 0 10px}
+.fld>span{display:block;font-weight:800;font-size:13px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.ck{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.ck input{width:18px;height:18px;accent-color:var(--a)}
+.xbtn{width:30px;height:30px;border-radius:50%;color:var(--muted);font-weight:900;flex:none}
+.xbtn:hover{background:#ffe3e7;color:var(--r)}
+.note{background:var(--a3);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+.warnbox{background:#fff3e0;color:#8a4b00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+@media (prefers-color-scheme:dark){.warnbox{background:#3a2a12;color:#ffcf8a}}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.badge.on{background:var(--a3);color:var(--a2);border-color:transparent}
+.tblw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;background:var(--card)}
+.t th,.t td{border:1px solid var(--line);padding:5px 8px;font-size:14px;vertical-align:middle}
+.t th{background:var(--bg);font-size:13px;text-align:left}
+.t td.n,.t th.n{text-align:center}
+.t input.inp{padding:4px 6px;border-radius:8px}
+.empty{padding:28px 10px;text-align:center;color:var(--muted);font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px}
+.stat>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:800}
+footer{margin-top:20px;text-align:center}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+.dlg-h{padding:14px 18px;font-weight:900;font-size:17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.dlg-b{padding:14px 18px;max-height:70vh;overflow:auto}
+.dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,120px);background:#1f2a30;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:99;display:flex;gap:10px;align-items:center;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+#toast button{color:#9ee7ff;font-weight:900}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  .wrap,dialog,#toast{display:none!important}
+  #print{display:block;color:#000;font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+}
+@media (max-width:560px){.card{padding:14px 12px}.logo{font-size:19px}}
+
+/* ===== このアプリ ===== */
+.ed{display:grid;grid-template-columns:230px minmax(0,1fr) auto;gap:14px;align-items:start}
+@media (max-width:1100px){.ed{grid-template-columns:220px minmax(0,1fr)}.pvw{grid-column:1/-1}}
+@media (max-width:700px){.ed{grid-template-columns:1fr}}
+.plist .pi{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:10px;cursor:pointer;font-weight:800;font-size:13.5px;border:2px solid transparent}
+.plist .pi:hover{background:var(--bg)}
+.plist .pi.on{border-color:var(--a);background:var(--a3)}
+.plist .pi .no{width:1.8em;color:var(--muted);font-size:12px;text-align:right}
+.plist .pi .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plist .pi .kd{display:none}
+.rw{display:flex;gap:6px;align-items:center;margin:4px 0}
+.rw input,.rw textarea{flex:1}
+.gbox{border:1px solid var(--line);border-radius:12px;padding:8px;margin:6px 0;background:var(--bg)}
+/* ===== しおりのページ（A5） ===== */
+.pg{width:148mm;height:210mm;padding:11mm 11mm 13mm;box-sizing:border-box;overflow:hidden;background:#fff;color:#111;position:relative;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;font-size:10.5pt;line-height:1.55}
+.pg .pno{position:absolute;bottom:5mm;left:0;right:0;text-align:center;font-size:9pt;color:#555}
+.pg h2{font-size:15pt;margin:0 0 4mm;padding:1.5mm 3mm;border-left:3mm solid var(--pc);background:color-mix(in srgb,var(--pc) 12%,#fff);border-radius:0 2mm 2mm 0}
+.pg table{border-collapse:collapse;width:100%}
+.pg th,.pg td{border:.3mm solid #666;padding:1.3mm 2mm;vertical-align:top;font-size:10pt}
+.pg th{background:color-mix(in srgb,var(--pc) 14%,#fff)}
+.pg .cv{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;gap:5mm}
+.pg .cv .t1{font-size:12pt;font-weight:800;color:#444}
+.pg .cv .t2{font-size:25pt;font-weight:900;line-height:1.3;color:var(--pc)}
+.pg .cv .sl{font-size:13pt;font-weight:900;border:.6mm solid var(--pc);border-radius:4mm;padding:3mm 6mm}
+.pg .cv img{max-width:110mm;max-height:70mm;border-radius:3mm;object-fit:contain}
+.pg .cv .nm{margin-top:6mm;font-size:12pt;border-bottom:.3mm solid #333;padding:0 2mm 1mm;width:105mm;text-align:left}
+.pg .ckl{columns:2;column-gap:6mm}
+.pg .ckl .cat{break-inside:avoid;margin:0 0 3mm}
+.pg .ckl .cat b{display:block;border-bottom:.4mm solid var(--pc);margin-bottom:1mm}
+.pg .ckl .cat div{padding:.6mm 0}
+.pg .ckl .cat div::before{content:'□ ';}
+.pg .gr{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.pg .gr.c3{grid-template-columns:1fr 1fr 1fr}
+.pg .gr>div{border:.3mm solid #666;border-radius:2mm;padding:2mm 3mm;break-inside:avoid}
+.pg .gr>div b{display:block;color:var(--pc);border-bottom:.3mm dashed #999;margin-bottom:1mm}
+.pg ol{margin:0;padding-left:6mm}.pg ol li{margin:0 0 2mm}
+.pg .lines{background:repeating-linear-gradient(#fff,#fff 8.6mm,#999 8.6mm,#999 8.9mm);height:160mm;margin-top:2mm}
+.pg .pre{white-space:pre-wrap}
+.pg.over{outline:3px solid #e0453a}
+.pvw{position:sticky;top:8px}
+.pvw .frame{transform:scale(var(--z,.62));transform-origin:top left;width:148mm;height:210mm;box-shadow:0 4px 20px rgba(0,0,0,.18)}
+.pvw .box{width:calc(148mm * var(--z,.62));height:calc(210mm * var(--z,.62))}
+.allp{display:flex;flex-wrap:wrap;gap:14px}
+.allp .w{display:flex;flex-direction:column;gap:4px;align-items:center;font-weight:800;font-size:12px}
+.allp .box{width:calc(148mm * .4);height:calc(210mm * .4);overflow:hidden}
+.allp .frame{transform:scale(.4);transform-origin:top left;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+#print .sheet{display:flex;width:296mm;height:209mm;page-break-after:always;overflow:hidden}
+#print .sheet .pg{flex:none}
+#print .one{page-break-after:always}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo"><div class="ic">栞</div><div>シオリメーカー<small>行事のしおりを冊子で印刷</small></div></div>
+    <div class="hdr-r" id="hdrR"></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+  <footer class="small muted">データはこの端末（ブラウザ）の中だけに保存され、どこにも送信されません。ときどき「バックアップ」から書き出しを。</footer>
+</div>
+<div id="print"></div>
+<dialog id="dlg"></dialog>
+<div id="toast"><span id="toastMsg"></span><button id="toastBtn" class="hide"></button></div>
+<script>
+'use strict';
+/* ===== 共通の道具（_app-shell/base.js から入れたもの） ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+const pad2=n=>String(n).padStart(2,'0');
+const WD='日月火水木金土';
+const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const jpD=s=>{if(!s)return '';const d=parseD(s);return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`};
+let toastT;
+function toast(msg,btn,fn){const t=$('#toast');$('#toastMsg').textContent=msg;const b=$('#toastBtn');
+  if(btn){b.textContent=btn;b.classList.remove('hide');b.onclick=()=>{t.classList.remove('on');fn&&fn()}}else b.classList.add('hide');
+  t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),btn?6000:2200)}
+function download(name,text,type='application/json'){const blob=text instanceof Blob?text:new Blob([text],{type:type+';charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function downloadCSV(name,rows){download(name,'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv')}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept||'';
+  i.onchange=()=>{const f=i.files[0];if(!f)return res(null);const r=new FileReader();r.onload=()=>res({name:f.name,text:r.result});r.readAsText(f)};i.click()})}
+/* ダイアログ：html を出して、ボタンの data-v を返す */
+function dialogOpen(title,body,buttons=[['閉じる','ghost','close']],onOpen){
+  return new Promise(res=>{const d=$('#dlg');
+    d.innerHTML=`<div class="dlg-h">${title}</div><div class="dlg-b">${body}</div><div class="dlg-f">${buttons.map(([t,c,v])=>`<button class="btn ${c}" data-v="${v}">${t}</button>`).join('')}</div>`;
+    d.onclick=e=>{const b=e.target.closest('[data-v]');if(b&&b.parentElement.classList.contains('dlg-f')){const v=b.dataset.v;const data={};$$('[name]',d).forEach(el=>data[el.name]=el.type==='checkbox'?el.checked:el.value);d.close();res({v,data})}};
+    d.oncancel=()=>res({v:'close',data:{}});
+    d.showModal();onOpen&&onOpen(d)})}
+async function confirmBox(msg,ok='OK',cls='main'){const r=await dialogOpen('確認',`<div style="white-space:pre-wrap;font-weight:700">${esc(msg)}</div>`,[['やめる','ghost','no'],[ok,cls,'yes']]);return r.v==='yes'}
+/* 印刷：#print に html を入れて印刷 */
+function printHTML(html,page='A4 portrait',margin='10mm'){
+  $('#print').innerHTML=html;let st=$('#pagecss');if(!st){st=document.createElement('style');st.id='pagecss';document.head.appendChild(st)}
+  st.textContent=`@page{size:${page};margin:${margin}}`;setTimeout(()=>window.print(),80)}
+/* 名簿の貼り付けを1行1人に（番号・タブ・カンマ区切りでもOK） */
+function parseRoster(text){return String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+  const cells=l.split(/\t|,|，/).map(s=>s.trim()).filter(Boolean);let no='',name=cells[0]||'';
+  if(cells.length>=2&&/^\d+$/.test(cells[0])){no=cells[0];name=cells[1]}else{const m=l.match(/^(\d+)[\s.．、:：]+(.+)$/);if(m){no=m[1];name=m[2].trim()}}
+  return {no:no||String(i+1),name}}).filter(r=>r.name)}
+function registerSW(){if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* ===== このアプリ ===== */
+const KEY='shiori-maker.v1';
+const TODAY=()=>ymd(new Date());
+const KINDS={cover:'表紙',schedule:'日程',items:'持ち物',groups:'班・部屋・バス',list:'きまり（箇条書き）',table:'表（連絡先など）',text:'文章',memo:'メモ・ふりかえり'};
+function pg(kind,title,data){return {id:uid(),kind,title,...data}}
+function template(){return {id:uid(),color:'#e07a2f',title:'修学旅行のしおり',grade:'第2学年',dates:'',slogan:'仲間と学び、思い出をつくろう',img:'',
+  pages:[pg('cover','表紙',{}),
+    pg('text','めあて',{text:'1. 歴史や文化にふれ、教室では学べないことを学ぶ。\n2. 班で協力し、時間を守って行動する。\n3. 公共の場でのマナーを守り、思い出に残る旅にする。'}),
+    pg('schedule','1日目',{day:'1日目　月　日（　）',rows:[{t:'7:30',w:'学校集合・出発式',p:'体育館',n:''},{t:'8:00',w:'バスで出発',p:'',n:'酔い止めは事前に'},{t:'12:00',w:'昼食',p:'',n:''},{t:'13:00',w:'見学',p:'',n:''},{t:'17:00',w:'ホテル着・入館式',p:'',n:''},{t:'18:30',w:'夕食',p:'',n:''},{t:'21:00',w:'班長会議',p:'',n:''},{t:'22:00',w:'消灯',p:'',n:''}]}),
+    pg('schedule','2日目',{day:'2日目　月　日（　）',rows:[{t:'6:30',w:'起床',p:'',n:''},{t:'7:00',w:'朝食',p:'',n:''},{t:'8:30',w:'班別自主研修',p:'',n:'14:30までに集合場所へ'},{t:'17:00',w:'ホテル着',p:'',n:''}]}),
+    pg('items','持ち物',{cats:[{n:'必ず持つもの',it:'しおり\n筆記用具\n健康保険証のコピー\n常備薬\nハンカチ・ティッシュ'},{n:'着がえ',it:'下着・くつ下（日数分）\nパジャマ\n上着'},{n:'洗面用具',it:'歯ブラシ\nタオル'},{n:'あると便利',it:'ビニール袋\n折りたたみ傘'}]}),
+    pg('groups','班編成',{label:'班',cols:2,gs:[{n:'1班',m:'班長：\n副班長：\n'},{n:'2班',m:''},{n:'3班',m:''},{n:'4班',m:''},{n:'5班',m:''},{n:'6班',m:''}]}),
+    pg('groups','部屋割り',{label:'部屋',cols:3,gs:[{n:'301号室',m:''},{n:'302号室',m:''},{n:'303号室',m:''}]}),
+    pg('list','きまり',{items:'集合時刻の5分前には集まる。\n班で行動し、ひとりにならない。\n公共の場では静かにし、ほかの人の迷惑にならないようにする。\n体調が悪いときは、すぐ先生に伝える。\nお金・貴重品は自分で管理する。'}),
+    pg('table','緊急連絡先',{cols:['連絡先','電話番号','メモ'],rows:[['学校','',''],['宿泊先','',''],['引率責任者','',''],['旅行会社','','']]}),
+    pg('memo','ふりかえり',{text:'いちばん心に残ったこと'})]}}
+function defaults(){const b=template();return {v:1,books:[b],cur:b.id,pcur:b.pages[0].id,tab:'edit',layout:'book',zoom:.62}}
+let S=defaults();
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1)S={...defaults(),...j}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('保存できませんでした（画像が大きすぎるかもしれません）')}}
+const B=()=>S.books.find(b=>b.id===S.cur)||S.books[0];
+const P=()=>B().pages.find(p=>p.id===S.pcur)||B().pages[0];
+const lines=s=>String(s||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+
+/* ===== 1ページを作る ===== */
+function pageHTML(b,p,no){let h='';const T=`<h2>${esc(p.title)}</h2>`;
+  if(p.kind==='cover')h=`<div class="cv"><div class="t1">${esc(b.grade)}</div><div class="t2">${esc(b.title).replace(/\n/g,'<br>')}</div>${b.dates?`<div class="t1">${esc(b.dates)}</div>`:''}${b.img?`<img src="${b.img}" alt="">`:''}${b.slogan?`<div class="sl">${esc(b.slogan)}</div>`:''}<div class="nm">　　年　　組　　番　名前</div></div>`;
+  if(p.kind==='schedule')h=T+`${p.day?`<div style="font-weight:900;margin:-2mm 0 2mm">${esc(p.day)}</div>`:''}<table><tr><th style="width:15mm">時刻</th><th>内容</th><th style="width:26mm">場所</th><th style="width:32mm">メモ</th></tr>${(p.rows||[]).map(r=>`<tr><td style="text-align:center;font-weight:800">${esc(r.t)}</td><td>${esc(r.w)}</td><td>${esc(r.p)}</td><td style="font-size:9pt">${esc(r.n)}</td></tr>`).join('')}</table>`;
+  if(p.kind==='items')h=T+`<div class="ckl">${(p.cats||[]).map(c=>`<div class="cat"><b>${esc(c.n)}</b>${lines(c.it).map(x=>`<div>${esc(x)}</div>`).join('')}</div>`).join('')}</div>`;
+  if(p.kind==='groups')h=T+`<div class="gr ${+p.cols===3?'c3':''}">${(p.gs||[]).map(g=>`<div><b>${esc(g.n)}</b>${lines(g.m).map(x=>`<div>${esc(x)}</div>`).join('')||'<div style="height:14mm"></div>'}</div>`).join('')}</div>`;
+  if(p.kind==='list')h=T+`<ol>${lines(p.items).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+  if(p.kind==='table')h=T+`<table><tr>${(p.cols||[]).map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${(p.rows||[]).map(r=>`<tr>${r.map(c=>`<td style="height:9mm">${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+  if(p.kind==='text')h=T+`<div class="pre">${esc(p.text)}</div>`;
+  if(p.kind==='memo')h=T+(p.text?`<div style="font-weight:800">${esc(p.text)}</div>`:'')+`<div class="lines"></div>`;
+  if(p.kind==='blank')h=`<h2>メモ</h2><div class="lines"></div>`;
+  return `<div class="pg" style="--pc:${b.color}">${h}${p.kind!=='cover'?`<div class="pno">${no}</div>`:''}</div>`}
+/* 中とじ冊子にするために 4 の倍数ページにそろえる（足りない分はメモのページ） */
+function paddedPages(b){const ps=b.pages.slice();while(ps.length%4)ps.push({id:'blank'+ps.length,kind:'blank',title:'メモ'});return ps}
+function checkOverflow(root){$$('.pg',root).forEach(el=>el.classList.toggle('over',el.scrollHeight>el.clientHeight+2))}
+
+/* ===== 画面 ===== */
+const TABS=[['edit','ページを作る'],['all','全体を見る・印刷'],['books','しおり一覧']];
+function render(){$('#tabs').innerHTML=TABS.map(([k,x])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${x}</button>`).join('');
+  $('#hdrR').innerHTML=`<span class="badge on">${esc(B().title)}：${B().pages.length} ページ</span>`;
+  $('#main').innerHTML=({edit:vEdit,all:vAll,books:vBooks}[S.tab])();checkOverflow($('#main'));
+  const over=$$('#main .pg.over').length;if(over&&S.tab!=='books')toast('ページからはみ出しています（赤い枠）。文を短くするか、ページを分けてください')}
+function vEdit(){const b=B(),p=P();const i=b.pages.indexOf(p);
+  return `<div class="ed"><div class="card plist"><div class="b small muted" style="margin-bottom:4px">ページ</div>
+    ${b.pages.map((x,k)=>`<div class="pi ${x===p?'on':''}" data-act="sel" data-p="${x.id}" title="${KINDS[x.kind]}"><span class="no">${k===0?'表':k}</span><span class="nm">${esc(x.title)}</span><span class="kd">${KINDS[x.kind]}</span></div>`).join('')}
+    <select class="inp w100" id="addKind" style="margin-top:8px"><option value="">＋ ページを足す…</option>${Object.entries(KINDS).filter(([k])=>k!=='cover').map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></div>
+  <div class="card"><h2>${esc(KINDS[p.kind])}のページ<span class="r">${i>0?`<button class="btn sm ghost" data-act="mv" data-d="-1" ${i<=1?'disabled':''}>↑</button><button class="btn sm ghost" data-act="mv" data-d="1" ${i>=b.pages.length-1?'disabled':''}>↓</button><button class="btn sm ghost" data-act="dupP">複製</button><button class="btn sm warn" data-act="delP">消す</button>`:''}</span></h2>${form(b,p)}</div>
+  <div class="pvw"><div class="row small b muted" style="margin-bottom:6px">プレビュー <input type="range" min=".4" max="1" step=".02" value="${S.zoom}" id="zoom" style="width:110px"></div><div class="box" style="--z:${S.zoom}"><div class="frame" style="--z:${S.zoom}" id="pv">${pageHTML(b,p,i)}</div></div></div></div>`}
+function form(b,p){const f=(k,label,w='w100')=>`<label class="fld"><span>${label}</span><input class="inp ${w}" data-pf="${k}" value="${esc(p[k]||'')}"></label>`;
+  if(p.kind==='cover')return `<label class="fld"><span>学年など</span><input class="inp w100" data-bf="grade" value="${esc(b.grade)}"></label><label class="fld"><span>題名（改行できます）</span><textarea class="inp" style="min-height:60px" data-bf="title">${esc(b.title)}</textarea></label>
+    <label class="fld"><span>日にち・行き先</span><input class="inp w100" data-bf="dates" value="${esc(b.dates)}" placeholder="例：12月10日（木）〜12日（土）　京都・奈良"></label><label class="fld"><span>スローガン</span><input class="inp w100" data-bf="slogan" value="${esc(b.slogan)}"></label>
+    <div class="row"><button class="btn sm" data-act="img">表紙の絵・写真を選ぶ</button>${b.img?'<button class="btn sm ghost" data-act="noimg">絵を外す</button>':''}<label class="small b">色 <input type="color" data-bf="color" value="${b.color}"></label></div>`;
+  let h=f('title','ページの見出し');
+  if(p.kind==='schedule')h+=f('day','日付の行（例：1日目　12月10日（木））')+`<div class="lbl">時刻・内容・場所・メモ</div>${(p.rows||[]).map((r,i)=>`<div class="rw"><input class="inp" style="max-width:5.5em" data-row="${i}" data-k="t" value="${esc(r.t)}"><input class="inp" data-row="${i}" data-k="w" value="${esc(r.w)}" placeholder="内容"><input class="inp" style="max-width:8em" data-row="${i}" data-k="p" value="${esc(r.p)}" placeholder="場所"><input class="inp" style="max-width:9em" data-row="${i}" data-k="n" value="${esc(r.n)}" placeholder="メモ"><button class="xbtn" data-act="delRow" data-i="${i}">×</button></div>`).join('')}<button class="btn sm" data-act="addRow">＋ 行</button>`;
+  if(p.kind==='items')h+=`<div class="lbl">分類ごとに、1行に1つ</div>${(p.cats||[]).map((c,i)=>`<div class="gbox"><div class="rw"><input class="inp b" data-cat="${i}" data-k="n" value="${esc(c.n)}"><button class="xbtn" data-act="delCat" data-i="${i}">×</button></div><textarea class="inp" style="min-height:80px" data-cat="${i}" data-k="it">${esc(c.it)}</textarea></div>`).join('')}<button class="btn sm" data-act="addCat">＋ 分類</button>`;
+  if(p.kind==='groups')h+=`<div class="row"><label class="fld"><span>列の数</span><select class="inp" data-pf="cols"><option ${+p.cols===2?'selected':''}>2</option><option ${+p.cols===3?'selected':''}>3</option></select></label><button class="btn sm" data-act="autoG">名簿から自動で分ける</button></div>
+    ${(p.gs||[]).map((g,i)=>`<div class="gbox"><div class="rw"><input class="inp b" data-g="${i}" data-k="n" value="${esc(g.n)}"><button class="xbtn" data-act="delG" data-i="${i}">×</button></div><textarea class="inp" style="min-height:70px" data-g="${i}" data-k="m" placeholder="1行に1人（班長：名前 のように役割も書けます）">${esc(g.m)}</textarea></div>`).join('')}<button class="btn sm" data-act="addG">＋ ${esc(p.label||'グループ')}</button>`;
+  if(p.kind==='list')h+=`<label class="fld"><span>1行に1つ（番号は自動）</span><textarea class="inp" style="min-height:200px" data-pf="items">${esc(p.items||'')}</textarea></label>`;
+  if(p.kind==='table')h+=`<div class="lbl">見出し（カンマ区切り）</div><input class="inp w100" data-tcols="1" value="${esc((p.cols||[]).join(','))}"><div class="lbl">中身（1行に1行、カンマかタブで区切る）</div><textarea class="inp" style="min-height:160px" data-trows="1">${esc((p.rows||[]).map(r=>r.join(', ')).join('\n'))}</textarea>`;
+  if(p.kind==='text')h+=`<label class="fld"><span>文章</span><textarea class="inp" style="min-height:260px" data-pf="text">${esc(p.text||'')}</textarea></label>`;
+  if(p.kind==='memo')h+=f('text','問いかけ（空でもOK）');
+  return h}
+function vAll(){const b=B();const ps=paddedPages(b);
+  return `<div class="card"><h2>印刷<span class="r"><button class="btn main" data-act="print">🖨 印刷する</button></span></h2>
+  <div class="seg">${[['book','中とじ冊子（A4横に2ページ・両面）'],['seq','A4横に2ページずつ順番に'],['a5','A5に1ページずつ']].map(([k,t])=>`<button class="${S.layout===k?'on':''}" data-layout="${k}">${t}</button>`).join('')}</div>
+  <div class="note" style="margin-top:10px">${S.layout==='book'?`中とじ冊子：${ps.length} ページ（A4 ${ps.length/4} 枚）。プリンターで「両面・短辺とじ」にして印刷し、まとめて半分に折ってホチキスで中とじします。${ps.length>b.pages.length?`ページ数を4の倍数にするため、最後に「メモ」ページを ${ps.length-b.pages.length} 枚足しています。`:''}`:S.layout==='seq'?'A4横に、1-2、3-4…の順で2ページずつ並べます（片面印刷→切ってとじる用）。':'用紙をA5にして、1ページずつ印刷します。'}</div></div>
+  <div class="allp">${ps.map((p,i)=>`<div class="w"><div class="box"><div class="frame">${pageHTML(b,p,i)}</div></div>${i===0?'表紙':i+' ページ'}</div>`).join('')}</div>`}
+function vBooks(){return `<div class="card"><h2>しおり一覧<span class="r"><button class="btn sm main" data-act="newBook">＋ 新しいしおり</button></span></h2>
+  ${S.books.map(b=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><b style="flex:1;cursor:pointer" data-act="openBook" data-b="${b.id}">${b===B()?'▶ ':''}${esc(b.grade)} ${esc(b.title)}</b><span class="small muted">${b.pages.length} ページ</span><button class="btn sm ghost" data-act="dupBook" data-b="${b.id}">複製</button><button class="xbtn" data-act="delBook" data-b="${b.id}">×</button></div>`).join('')}
+  <p class="small muted">去年のしおりを「複製」して、日付や班だけ直すと早くできます。</p></div>
+  <div class="card"><h2>バックアップ</h2><div class="row"><button class="btn main" data-act="export">書き出す</button><button class="btn" data-act="import">読み込む</button></div></div>`}
+function refreshPreview(){const b=B(),p=P();const el=$('#pv');if(!el)return;el.innerHTML=pageHTML(b,p,b.pages.indexOf(p));checkOverflow(el);
+  const it=$('.plist .pi.on .nm');if(it)it.textContent=p.title;$('#hdrR').innerHTML=`<span class="badge on">${esc(b.title)}：${b.pages.length} ページ</span>`}
+
+/* ===== 操作 ===== */
+const ACT={
+  sel(e){S.pcur=e.dataset.p;save();render()},
+  mv(e){const b=B();const i=b.pages.indexOf(P());const j=i+ +e.dataset.d;if(j<1||j>=b.pages.length)return;[b.pages[i],b.pages[j]]=[b.pages[j],b.pages[i]];save();render()},
+  dupP(){const b=B();const p=clone(P());p.id=uid();p.title+='（2）';b.pages.splice(b.pages.indexOf(P())+1,0,p);S.pcur=p.id;save();render()},
+  async delP(){if(!await confirmBox(`「${P().title}」のページを消しますか？`,'消す','warn'))return;const b=B();const i=b.pages.indexOf(P());b.pages.splice(i,1);S.pcur=b.pages[Math.max(0,i-1)].id;save();render()},
+  addRow(){const p=P();p.rows.push({t:'',w:'',p:'',n:''});save();render()},
+  delRow(e){P().rows.splice(+e.dataset.i,1);save();render()},
+  addCat(){P().cats.push({n:'分類',it:''});save();render()},
+  delCat(e){P().cats.splice(+e.dataset.i,1);save();render()},
+  addG(){const p=P();p.gs.push({n:`${p.gs.length+1}${p.label==='部屋'?'号室':p.label||''}`,m:''});save();render()},
+  delG(e){P().gs.splice(+e.dataset.i,1);save();render()},
+  async autoG(){const p=P();const r=await dialogOpen('名簿から自動で分ける',`<label class="fld"><span>名簿（1行に1人）</span><textarea class="inp" name="t" style="min-height:200px"></textarea></label><div class="row"><label class="fld"><span>グループの数</span><input type="number" min="1" class="inp w6" name="n" value="${p.gs.length||6}"></label><label class="ck"><input type="checkbox" name="shuf">ばらばらにする（チェックなしは名簿順に分ける）</label></div>`,[['やめる','ghost','no'],['分ける','main','ok']]);
+    if(r.v!=='ok')return;let ns=parseRoster(r.data.t).map(x=>x.name);if(!ns.length)return;if(r.data.shuf)for(let i=ns.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ns[i],ns[j]]=[ns[j],ns[i]]}
+    const n=Math.max(1,+r.data.n||1);const per=Math.ceil(ns.length/n);while(p.gs.length<n)p.gs.push({n:`${p.gs.length+1}${p.label==='部屋'?'号室':p.label||''}`,m:''});p.gs=p.gs.slice(0,n);
+    p.gs.forEach((g,i)=>g.m=(r.data.shuf?ns.filter((_,k)=>k%n===i):ns.slice(i*per,(i+1)*per)).join('\n'));save();render()},
+  async img(){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const sc=Math.min(1,900/Math.max(im.width,im.height));c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);B().img=c.toDataURL('image/jpeg',.82);save();render()};im.src=rd.result};rd.readAsDataURL(f)};i.click()},
+  noimg(){B().img='';save();render()},
+  print(){const b=B();const ps=paddedPages(b);const H=ps.map((p,i)=>pageHTML(b,p,i));let html='';
+    if(S.layout==='book'){const N=ps.length;for(let s=0;s<N/4;s++){html+=`<div class="sheet">${H[N-1-2*s]}${H[2*s]}</div><div class="sheet">${H[2*s+1]}${H[N-2-2*s]}</div>`}printHTML(html,'A4 landscape','0')}
+    else if(S.layout==='seq'){for(let i=0;i<H.length;i+=2)html+=`<div class="sheet">${H[i]}${H[i+1]||''}</div>`;printHTML(html,'A4 landscape','0')}
+    else{printHTML(H.map(h=>`<div class="one">${h}</div>`).join(''),'A5 portrait','0')}},
+  newBook(){const b=template();S.books.push(b);S.cur=b.id;S.pcur=b.pages[0].id;S.tab='edit';save();render()},
+  openBook(e){S.cur=e.dataset.b;S.pcur=B().pages[0].id;S.tab='edit';save();render()},
+  dupBook(e){const b=clone(S.books.find(x=>x.id===e.dataset.b));b.id=uid();b.title+='（コピー）';b.pages.forEach(p=>p.id=uid());S.books.push(b);save();render()},
+  async delBook(e){if(S.books.length<=1)return toast('最後の1つは消せません');if(await confirmBox('このしおりを消しますか？','消す','warn')){S.books=S.books.filter(b=>b.id!==e.dataset.b);S.cur=S.books[0].id;S.pcur=S.books[0].pages[0].id;save();render()}},
+  export(){download(`シオリメーカー_${TODAY()}.json`,JSON.stringify(S))},
+  async import(){const f=await pickFile('.json');if(!f)return;try{const j=JSON.parse(f.text);if(j.v!==1||!j.books)throw 0;if(await confirmBox('今のデータを置きかえますか？','置きかえる')){S={...defaults(),...j};save();render()}}catch(e){toast('読み込めません')}}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){S.tab=t.dataset.tab;save();render();return}
+  const l=e.target.closest('[data-layout]');if(l){S.layout=l.dataset.layout;save();render();return}
+  const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]&&!a.closest('dialog'))ACT[a.dataset.act](a)});
+document.addEventListener('input',e=>{const el=e.target,d=el.dataset;if(el.closest('dialog'))return;const b=B(),p=P();
+  if(el.id==='zoom'){S.zoom=+el.value;$$('.pvw .box,.pvw .frame').forEach(x=>x.style.setProperty('--z',S.zoom));save();return}
+  if(d.bf)b[d.bf]=el.value;else if(d.pf)p[d.pf]=el.value;
+  else if(d.row!=null)p.rows[+d.row][d.k]=el.value;else if(d.cat!=null)p.cats[+d.cat][d.k]=el.value;else if(d.g!=null)p.gs[+d.g][d.k]=el.value;
+  else if(d.tcols){p.cols=el.value.split(/[,，、]/).map(s=>s.trim());const n=p.cols.length;p.rows=p.rows.map(r=>{r=r.slice(0,n);while(r.length<n)r.push('');return r})}
+  else if(d.trows){const n=(p.cols||[]).length||1;p.rows=el.value.split(/\r?\n/).filter(l=>l.trim()).map(l=>{const r=l.split(/\t|,|，/).map(s=>s.trim()).slice(0,n);while(r.length<n)r.push('');return r})}
+  else return;save();refreshPreview()});
+document.addEventListener('change',e=>{const el=e.target;if(el.id==='addKind'&&el.value){const k=el.value;const data={schedule:{day:'',rows:[{t:'',w:'',p:'',n:''}]},items:{cats:[{n:'分類',it:''}]},groups:{label:'班',cols:2,gs:[{n:'1班',m:''}]},list:{items:''},table:{cols:['項目','内容'],rows:[['','']]},text:{text:''},memo:{text:''}}[k];
+  const p=pg(k,KINDS[k].replace(/（.*）/,''),data);const b=B();b.pages.splice(b.pages.indexOf(P())+1,0,p);S.pcur=p.id;save();render()}
+  if(el.dataset.pf==='cols'){render()}});
+$('#logo').onclick=()=>{S.tab='edit';render()};
+load();render();registerSW();
+</script>
+</body>
+</html>
